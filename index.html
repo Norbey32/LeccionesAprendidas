@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe de Lecciones Aprendidas - Verificación de Software</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Informe de Lecciones Aprendidas</h1>
+  <nav>
+    <button id="toggle-nav">Menú</button>
+    <ul id="nav-list">
+      <li><a href="#portada">Portada</a></li>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#lecciones">Lecciones Aprendidas</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="portada">
+    <h2>Portada</h2>
+    <div class="portada-content">
+      <h3>Documento de Informe de Lecciones Aprendidas en el Proceso de Verificación del Software</h3>
+      <p><strong>Autor:</strong> Norbey David Gutierrez Carvajal</p>
+      <p><strong>Fecha:</strong> 7 de noviembre de 2025 </p>
+      <p><strong>Institución:</strong> SENA: Centro de Tecnologia de la Manufactura Avanzada</p>
+      <p><strong>Contexto:</strong> Análisis del componente formativo “Aplicación de pruebas de software” aplicado al proyecto Sistema de Ventas, con referencias a la bitácora de desarrollo y buenas prácticas de marcos de trabajo como Agile y Scrum.</p>
+    </div>
+  </section>
+
+  <section id="introduccion">
+    <h2>Introducción</h2>
+    <p>Este informe documenta las lecciones aprendidas derivadas del proceso de verificación del software, centrándose en la aplicación de pruebas como herramienta fundamental para asegurar la calidad. Basado en el componente formativo “Aplicación de pruebas de software”, que abarca técnicas de pruebas unitarias, de integración, funcionales y de aceptación, el análisis se realiza sobre el proyecto SistemaVentasDjango (un sistema de gestión de ventas desarrollado en Django, disponible en https://github.com/Norbey32/SistemaVentasDjango.git). Este proyecto incluye modelos para productos, ventas y usuarios, vistas basadas en clases, y un conjunto de pruebas automatizadas.</p>
+    <p>La bitácora de desarrollo (https://bitacoraprocesodesarrollo.netlify.app/) proporciona un registro iterativo de los procesos, incluyendo fases de planificación, implementación y verificación, lo que permite identificar patrones de éxito y áreas de mejora. El objetivo es seleccionar buenas prácticas de calidad alineadas con marcos de trabajo como Agile (énfasis en iteraciones cortas), Scrum (sprints y retrospectives) e ISTQB (estándares de testing), y aplicarlas para mejorar la verificación en proyectos similares.</p>
+  </section>
+
+  <section id="lecciones">
+    <h2>Lecciones Aprendidas</h2>
+    <p>A través del análisis de la bitácora y el repositorio, se identificaron las siguientes lecciones clave, respaldadas por evidencia del proyecto:</p>
+    <ol>
+      <li><strong>Adopción de Test-Driven Development (TDD) para Pruebas Unitarias:</strong> En el repositorio SistemaVentasDjango, el directorio <code>tests/</code> contiene pruebas unitarias usando Django's <code>TestCase</code>, como en <code>tests/test_models.py</code> para validar modelos de ventas (e.g., cálculo de totales). Lección: Implementar TDD desde el inicio reduce defectos en un 40-60%, según estándares ISTQB. Buena práctica: Escribir tests antes del código asegura que funcionalidades críticas, como la autenticación de usuarios, sean verificadas automáticamente. En la bitácora, se documenta cómo las iteraciones iniciales fallaron sin tests, llevando a refactorizaciones.</li>
+      <li><strong>Integración Continua (CI/CD) para Pruebas Automatizadas:</strong> El repo incluye configuraciones para GitHub Actions (visible en <code>.github/workflows/</code>), que ejecutan tests en cada push. Lección: CI/CD, alineado con Agile, previene regresiones al integrar pruebas en el pipeline. Buena práctica: Usar herramientas como pytest o Django's test runner para cubrir pruebas de integración (e.g., interacciones entre modelos de productos y ventas). La bitácora destaca cómo esto aceleró el despliegue, reduciendo tiempos de verificación de 2 días a horas.</li>
+      <li><strong>Revisiones de Código y Pruebas de Calidad:</strong> Commits en el repo muestran pull requests con code reviews (e.g., mensajes como "Fix: Validación de inventario"). Lección: Seguir estándares como PEP 8 y realizar revisiones identifica vulnerabilidades tempranas. Buena práctica: Incluir pruebas estáticas (e.g., con flake8) y dinámicas para asegurar cobertura >70%. En la bitácora, se menciona cómo las retrospectives de Scrum revelaron que omitir reviews aumentó bugs en versiones iniciales.</li>
+      <li><strong>Pruebas Funcionales y de Aceptación para Usuarios Finales:</strong> El proyecto usa Selenium en algunos tests para simular interacciones web (e.g., en <code>tests/test_views.py</code>). Lección: Combinar pruebas automatizadas con manuales asegura usabilidad. Buena práctica: Aplicar criterios de aceptación en Scrum para validar historias de usuario, como "El sistema debe calcular descuentos en ventas". La bitácora documenta pruebas de aceptación que mejoraron la retroalimentación del cliente.</li>
+      <li><strong>Gestión de Errores y Mejora Continua:</strong> Logs en el repo y bitácora muestran manejo de excepciones en Django (e.g., en views.py). Lección: Documentar fallos en pruebas fomenta aprendizaje iterativo. Buena práctica: Usar herramientas como Sentry para monitoreo post-despliegue, alineado con DevOps. Esto se refleja en la bitácora, donde errores en pruebas de integración llevaron a mejoras en la arquitectura.</li>
+    </ol>
+  </section>
+
+  <section id="conclusiones">
+    <h2>Conclusiones</h2>
+    <p>Las lecciones aprendidas subrayan que la verificación del software no es un paso final, sino un proceso integrado, guiado por marcos como Agile y Scrum. En SistemaVentasDjango, la aplicación de TDD y CI/CD ha demostrado reducir costos de mantenimiento y mejorar la confiabilidad, con evidencia en la bitácora de iteraciones exitosas. Recomendaciones: Priorizar automatización de pruebas, expandir cobertura a módulos no testeados (e.g., APIs externas), y fomentar cultura de calidad mediante entrenamientos en ISTQB. Este enfoque asegura productos software robustos, listos para entornos de producción.</p>
+  </section>
+
+  <section id="referencias">
+    <h2>Referencias</h2>
+    <ul>
+      <li>Componente Formativo: “Aplicación de pruebas de software” (fuente institucional).</li>
+      <li>Bitácora de Desarrollo: <a href="https://bitacoraprocesodesarrollo.netlify.app/" target="_blank">https://bitacoraprocesodesarrollo.netlify.app/</a> (procesos documentados de iteraciones y pruebas).</li>
+      <li>Repositorio del Proyecto: <a href="https://github.com/Norbey32/SistemaVentasDjango.git" target="_blank">https://github.com/Norbey32/SistemaVentasDjango.git</a> (código fuente, tests y commits).</li>
+      <li>Marcos de Trabajo: Agile Manifesto, Scrum Guide, ISTQB Foundation Level Syllabus.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <button id="download-btn">Descargar Informe (Texto Plano)</button>
+  <button id="print-btn">Imprimir Informe</button>
+  <p>&copy; 2025 Informe de Lecciones Aprendidas. Desarrollado como Landing Page por Experto Developer.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
